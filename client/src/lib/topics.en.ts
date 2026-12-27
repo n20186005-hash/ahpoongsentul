@@ -96,7 +96,7 @@ export const enContent: Record<string, TopicContent> = {
     title: "Is it open?",
     metaTitle: "Is Ah Poong Sentul Open Today? How to Check Before You Go",
     metaDescription:
-      "How to confirm Ah Poong Sentul is open before you travel: check Google Maps, official social media, and weather. Independent non-commercial guide.",
+      "How to confirm Ah Poong Sentul is open before you travel: check Google Maps, official social media, and weather. Independent guide.",
     h1: "Is Ah Poong Sentul open today?",
     lead: "We cannot guarantee a real-time open/closed status. This page gives self-check steps so you don't make a wasted trip.",
     updated: "Updated: 28 October 2026",

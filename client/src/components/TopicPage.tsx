@@ -105,8 +105,8 @@ export default function TopicPage({ slug, language }: Props) {
         <section className="disclaimer">
           <p>
             {isId
-              ? "Panduan independen non-komersial. Bukan situs resmi, pengelola, atau agen tiket Ah Poong Sentul. Verifikasi jam, harga, dan status operasional di lokasi sebelum berangkat."
-              : "An independent non-commercial guide. Not the official site, operator, or ticket agent of Ah Poong Sentul. Verify hours, prices, and operating status on site before travelling."}
+              ? "Panduan independen. Bukan situs resmi, pengelola, atau agen tiket Ah Poong Sentul. Verifikasi jam, harga, dan status operasional di lokasi sebelum berangkat."
+              : "An independent guide. Not the official site, operator, or ticket agent of Ah Poong Sentul. Verify hours, prices, and operating status on site before travelling."}
           </p>
         </section>
       </main>

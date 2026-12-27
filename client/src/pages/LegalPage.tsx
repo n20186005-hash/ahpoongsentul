@@ -42,7 +42,7 @@ const copy = {
     always: "Selalu aktif",
     save: "Simpan preferensi",
     saved: "Preferensi tersimpan di perangkat ini.",
-    footer: "Proyek panduan pengunjung independen dan nonkomersial.",
+    footer: "Proyek panduan pengunjung independen.",
   },
   en: {
     back: "Back to the guide",
@@ -77,7 +77,7 @@ const copy = {
     always: "Always active",
     save: "Save preferences",
     saved: "Your preferences have been saved on this device.",
-    footer: "An independent, non-commercial visitor information project.",
+    footer: "An independent visitor information project.",
   },
 } as const;
 

@@ -106,7 +106,7 @@ export const idContent: Record<string, TopicContent> = {
     title: "Apakah Buka?",
     metaTitle: "Apakah Ah Poong Sentul Buka Hari Ini? Cara Cek Sebelum Berangkat",
     metaDescription:
-      "Cara memastikan Ah Poong Sentul buka sebelum Anda datang: cek Google Maps, akun media resmi, dan cuaca. Panduan independen non-komersial.",
+      "Cara memastikan Ah Poong Sentul buka sebelum Anda datang: cek Google Maps, akun media resmi, dan cuaca. Panduan independen.",
     h1: "Apakah Ah Poong Sentul buka hari ini?",
     lead: "Kami tidak bisa menjamin status buka tutup secara real-time. Halaman ini memberi langkah cek mandiri supaya Anda tidak sia-sia datang.",
     updated: "Diperbarui: 28 Oktober 2026",
