@@ -1,3 +1,4 @@
+import { sentulGuide, mapSlug, farmSlug } from "./sentulGuide";
 // Central registry for Ah Poong Sentul topic pages.
 // Indonesian (id) and English (en) share the same slug; the language prefix
 // in the URL (/<slug>/ vs /en/<slug>/) selects the language. This keeps
@@ -74,18 +75,21 @@ export const TOPIC_GROUPS: TopicGroup[] = [
   },
 ];
 
-export const TOPIC_SLUGS: string[] = TOPIC_GROUPS.flatMap((g) => g.slugs);
+export const TOPIC_SLUGS: string[] = [...TOPIC_GROUPS.flatMap((g) => g.slugs), mapSlug, farmSlug];
 
 export function getTopicContent(slug: string, lang: TopicLang): TopicContent | null {
   const map = lang === "en" ? enContent : idContent;
-  return map[slug] ?? null;
+  return map[slug] ?? sentulGuide(slug, lang);
 }
 
 export function getGroupOf(slug: string): TopicGroup | undefined {
+  if (slug === mapSlug || slug === farmSlug) return TOPIC_GROUPS.find(g => g.id === "sekitar");
   return TOPIC_GROUPS.find((g) => g.slugs.includes(slug));
 }
 
 export function getRelated(slug: string, lang: TopicLang, limit = 4): string[] {
+  if (slug === mapSlug) return [farmSlug, "jam-buka", "transport-umum", "hari-hujan"].slice(0, limit);
+  if (slug === farmSlug) return [mapSlug, "bersama-anak", "grab-gojek"].slice(0, limit);
   const group = getGroupOf(slug);
   if (!group) return [];
   return group.slugs.filter((s) => s !== slug).slice(0, limit);

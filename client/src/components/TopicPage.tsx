@@ -1,3 +1,5 @@
+import { mapSlug, farmSlug } from "../lib/sentulGuide";
+import { SentulRoutes, FarmContact } from "./SentulRoutes";
 import React from "react";
 import { getTopicContent, getRelated, getGroupOf, topicUrl } from "../lib/topics";
 
@@ -12,6 +14,7 @@ export default function TopicPage({ slug, language }: Props) {
 
   const isId = language === "id";
   const home = isId ? "/" : "/en/";
+  const guideHome = slug === mapSlug || slug === farmSlug ? home : "/";
   const altUrl = isId ? `/en/${slug}/` : `/${slug}/`;
   const altLabel = isId ? "English" : "Bahasa";
   const group = getGroupOf(slug);
@@ -29,10 +32,10 @@ export default function TopicPage({ slug, language }: Props) {
             </span>
           </a>
           <nav className="site-nav">
-            <a href="/#panduan">{isId ? "Panduan" : "Guide"}</a>
-            <a href="/#kunjungan">{isId ? "Kunjungan" : "Visit"}</a>
-            <a href="/#akses">{isId ? "Akses" : "Getting here"}</a>
-            <a href="/#sekitar">{isId ? "Sekitar" : "Nearby"}</a>
+            <a href={guideHome + "#panduan"}>{isId ? "Panduan" : "Guide"}</a>
+            <a href={guideHome + "#kunjungan"}>{isId ? "Kunjungan" : "Visit"}</a>
+            <a href={guideHome + "#akses"}>{isId ? "Akses" : "Getting here"}</a>
+            <a href={guideHome + "#sekitar"}>{isId ? "Sekitar" : "Nearby"}</a>
             <a className="lang-switch" href={altUrl}>
               {altLabel}
             </a>
@@ -44,7 +47,7 @@ export default function TopicPage({ slug, language }: Props) {
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <a href={home}>{isId ? "Beranda" : "Home"}</a>
           <span aria-hidden="true">/</span>
-          <a href="/#panduan">{groupLabel}</a>
+          <a href={guideHome + "#panduan"}>{groupLabel}</a>
           <span aria-hidden="true">/</span>
           <span className="breadcrumb-current">{c.title}</span>
         </nav>
@@ -68,6 +71,13 @@ export default function TopicPage({ slug, language }: Props) {
         )}
 
         <section className="topic-content">
+          {slug === mapSlug && <SentulRoutes language={language} />}
+          {slug === farmSlug && <FarmContact />}
+          {["rencana-setengah-hari", "rencana-sehari-keluarga", "akhir-pekan-hemat", "sore-dan-malam"].includes(slug) && (
+            <p><a style={{ textDecoration: "underline" }} href={topicUrl(mapSlug, language)}>
+              {isId ? "Bandingkan lima rute di peta Sentul" : "Compare five routes on the Sentul map"}
+            </a></p>
+          )}
           {c.sections.map((s, i) => (
             <div className="topic-block" key={i}>
               <h2>{s.heading}</h2>
@@ -116,7 +126,7 @@ export default function TopicPage({ slug, language }: Props) {
           <p className="footer-brand">Ah Poong Sentul — {isId ? "Panduan Independen" : "Independent Guide"}</p>
           <nav className="footer-nav">
             <a href={home}>{isId ? "Beranda" : "Home"}</a>
-            <a href="/#panduan">{isId ? "Panduan Topik" : "Topic Guide"}</a>
+            <a href={guideHome + "#panduan"}>{isId ? "Panduan Topik" : "Topic Guide"}</a>
             <a href="/privacy/">{isId ? "Privasi" : "Privacy"}</a>
             <a href="/terms/">{isId ? "Syarat" : "Terms"}</a>
             <a href="/cookies/">{isId ? "Cookie" : "Cookies"}</a>
